@@ -51,7 +51,7 @@ export class PlayerController {
     const f=Number(this.down("forward","w","arrowup"))-Number(this.down("back","s","arrowdown"));
     const s=Number(this.down("right","d","arrowright"))-Number(this.down("left","a","arrowleft"));
     const forward=new THREE.Vector3(); this.camera.getWorldDirection(forward); forward.y=0; forward.normalize();
-    const right=new THREE.Vector3().crossVectors(forward,new THREE.Vector3(0,1,0)).normalize().negate();
+    const right=new THREE.Vector3().crossVectors(forward,new THREE.Vector3(0,1,0)).normalize();
     const move=forward.multiplyScalar(f).add(right.multiplyScalar(s)); const moving=move.lengthSq()>.001;
     if(moving) move.normalize();
     const dx=moving?move.x*this.speed*dt:0, dz=moving?move.z*this.speed*dt:0;
@@ -62,7 +62,7 @@ export class PlayerController {
     if(this.position.y<=0){this.position.y=0;this.velocityY=0;this.grounded=true;}
     this.group.position.copy(this.position);
     if(moving){
-      this.group.rotation.y=Math.atan2(move.x,move.z)+Math.PI;
+      this.group.rotation.y=Math.atan2(move.x,move.z);
       const gait=Math.sin(performance.now()*.012)*.22;
       this.legs[0].rotation.x=gait; this.legs[1].rotation.x=-gait;
     }else{this.legs[0].rotation.x*=.7;this.legs[1].rotation.x*=.7;}
