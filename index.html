@@ -1,29 +1,12 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#101820" />
-  <title>3D Maardu</title>
-  <link rel="stylesheet" href="./src/style.css" />
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-      }
-    }
-  </script>
-</head>
-<body>
-  <main id="game">
-    <div id="hud">
-      <strong>3D MAARDU</strong>
-      <span id="status">Starting…</span>
-      <span id="detail">Loading city data</span>
-    </div>
-    <div id="error" role="status" aria-live="polite"></div>
-  </main>
-  <script type="module" src="./src/main.js"></script>
-</body>
-</html>
+<html lang="en"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<meta name="theme-color" content="#101820"/><title>3D Maardu</title><link rel="stylesheet" href="./src/style.css"/>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body><main id="game">
+<div id="hud"><strong>3D MAARDU</strong><span id="status">Starting…</span><span id="detail">Loading city data</span></div>
+<div id="mobile-controls" aria-label="Player controls"><div class="dpad">
+<button data-move="forward" aria-label="Move forward">▲</button>
+<div><button data-move="left" aria-label="Move left">◀</button><button data-move="back" aria-label="Move backward">▼</button><button data-move="right" aria-label="Move right">▶</button></div></div>
+<button id="jump" aria-label="Jump">JUMP</button></div>
+<div id="error" role="status" aria-live="polite"></div></main><script type="module" src="./src/main.js"></script></body></html>
