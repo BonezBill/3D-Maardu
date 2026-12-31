@@ -9,33 +9,18 @@ html, body, #game { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 #game { position: relative; background: #101820; }
 canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 #hud {
-  position: absolute;
-  z-index: 2;
-  top: max(12px, env(safe-area-inset-top));
-  left: 12px;
-  right: 12px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 14px;
-  padding: 10px 13px;
-  border: 1px solid #ffffff22;
-  border-radius: 12px;
-  background: #101820d9;
-  backdrop-filter: blur(8px);
-  pointer-events: none;
-  font-size: 12px;
+  position: absolute; z-index: 2; top: max(10px, env(safe-area-inset-top));
+  left: 10px; right: 10px; display: flex; flex-wrap: wrap; align-items: center;
+  gap: 7px 12px; padding: 10px 12px; border: 1px solid #ffffff25;
+  border-radius: 12px; background: #101820df; backdrop-filter: blur(8px);
+  pointer-events: none; font-size: 12px;
 }
 #hud strong { letter-spacing: .12em; font-size: 13px; }
 #status { color: #b7d8c4; }
-#hint { color: #aab4bd; margin-left: auto; }
+#detail { color: #aab4bd; width: 100%; }
 #error {
-  position: absolute;
-  z-index: 3;
-  left: 12px;
-  right: 12px;
-  bottom: max(12px, env(safe-area-inset-bottom));
-  color: #ffd5d5;
-  font-size: 12px;
-  pointer-events: none;
+  position: absolute; z-index: 3; left: 12px; right: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom)); color: #ffd5d5;
+  font-size: 12px; line-height: 1.4; pointer-events: none;
+  padding: 0 4px; text-shadow: 0 1px 3px #000;
 }
