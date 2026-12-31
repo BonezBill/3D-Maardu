@@ -12,16 +12,39 @@ const ground=new THREE.Mesh(new THREE.PlaneGeometry(6200,4300),new THREE.MeshSta
 const project=(lat,lon)=>[(lon-CLON)*LS,-(lat-CLAT)*M], collisions=[];
 function height(t){const h=parseFloat(t.height),l=parseFloat(t["building:levels"]||t.levels);if(Number.isFinite(h)&&h>=2&&h<=180)return h;if(Number.isFinite(l)&&l>=1&&l<=45)return l*3.05;const k=t.building||"yes";if(["house","detached","semidetached_house","bungalow"].includes(k))return 7.5;if(["industrial","warehouse","retail","commercial"].includes(k))return 8;if(["school","hospital","public"].includes(k))return 12;return 10.5;}
 function buildings(ways,nodes){
- const groups=new Map(),mats=[0xd7c9ae,0xc9cdd0,0xe0d7bd,0xd6b18b,0xb9c2c3].map(color=>new THREE.MeshStandardMaterial({color,roughness:.92})),roofMat=new THREE.MeshStandardMaterial({color:0x62584d,roughness:.94});
+ const groups=new Map(),windowMatrices=[],windowColors=[],roofMeshes=[],mats=[0xd7c9ae,0xc9cdd0,0xe0d7bd,0xd6b18b,0xb9c2c3].map(color=>new THREE.MeshStandardMaterial({color,roughness:.92})),glassMat=new THREE.MeshStandardMaterial({color:0x344c58,roughness:.28,metalness:.12}),roofDefault=new THREE.MeshStandardMaterial({color:0x62584d,roughness:.94});
  for(const w of ways){const t=w.tags||{};if(!t.building&&!t["building:part"])continue;if(w.nodes.length<4||w.nodes[0]!==w.nodes.at(-1))continue;
  const ring=w.nodes.slice(0,-1).map(id=>nodes.get(id)).filter(Boolean);if(ring.length<3)continue;const p=ring.map(n=>project(n.lat,n.lon)),area=THREE.ShapeUtils.area(p.map(v=>new THREE.Vector2(...v)));if(Math.abs(area)<8||Math.abs(area)>80000)continue;
  const h=height(t),xs=p.map(v=>v[0]),zs=p.map(v=>v[1]);collisions.push({minX:Math.min(...xs),maxX:Math.max(...xs),minZ:Math.min(...zs),maxZ:Math.max(...zs)});
  const k=t.building||"yes",mi=k==="retail"||k==="commercial"?3:k==="industrial"||k==="warehouse"?4:k==="house"||k==="detached"?2:parseFloat(t["building:levels"]||"0")>=5?1:0,arr=groups.get(mi)||[],shape=p.map(v=>new THREE.Vector2(...v));
  for(const tri of THREE.ShapeUtils.triangulateShape(shape,[]))for(const i of tri)arr.push(p[i][0],h,p[i][1]);
  for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];arr.push(a[0],0,a[1],b[0],0,b[1],b[0],h,b[1],a[0],0,a[1],b[0],h,b[1],a[0],h,a[1]);}
- groups.set(mi,arr);const roof=new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(shape)),roofMat);roof.rotation.x=Math.PI/2;roof.position.y=h;scene.add(roof);
+ groups.set(mi,arr);
+ const levels=Math.max(1,Math.min(18,Math.round(parseFloat(t["building:levels"]||"")||h/3.05)));
+ const floorHeight=h/levels;
+ if(t.window!=="no" && !["industrial","warehouse","garages","shed"].includes(k)){
+   for(let edge=0;edge<p.length;edge++){
+     const a=p[edge],b=p[(edge+1)%p.length],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);
+     const count=Math.max(0,Math.min(18,Math.floor(len/3.8)));
+     if(count<1)continue;
+     const nx=dz/len,nz=-dx/len;
+     for(let j=0;j<count;j++)for(let floor=0;floor<levels;floor++){
+       const along=(j+1)/(count+1),x=a[0]+dx*along,z=a[1]+dz*along,y=Math.min(h-.65,floor*floorHeight+floorHeight*.55);
+       windowMatrices.push({x,y,z,angle:Math.atan2(-nx,nz),w:Math.min(1.05,len/(count+1)*.34),hh:Math.min(1.35,floorHeight*.55)});
+     }
+   }
+ }
+ const roofColor=t["roof:colour"]||t["roof:color"];
+ const roofMat=roofColor?new THREE.MeshStandardMaterial({color:roofColor,roughness:.92}):roofDefault;
+ const roof=new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(shape)),roofMat);roof.rotation.x=Math.PI/2;roof.position.y=h;scene.add(roof);
+
  }
  for(const [i,a] of groups){const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(a,3));g.computeVertexNormals();scene.add(new THREE.Mesh(g,mats[i]));}
+ if(windowMatrices.length){
+   const geo=new THREE.BoxGeometry(1,1,.075),inst=new THREE.InstancedMesh(geo,glassMat,windowMatrices.length),obj=new THREE.Object3D();
+   windowMatrices.forEach((v,i)=>{obj.position.set(v.x+Math.sin(v.angle)*.055,v.y,v.z+Math.cos(v.angle)*.055);obj.rotation.y=v.angle;obj.scale.set(v.w,v.hh,1);obj.updateMatrix();inst.setMatrixAt(i,obj.matrix);});
+   inst.instanceMatrix.needsUpdate=true;scene.add(inst);
+ }
 }
 function roads(ways,nodes){
  const buckets=new Map(),width=t=>({motorway:13,trunk:12,primary:10,secondary:8,tertiary:6.5,residential:5.5,unclassified:4.5,living_street:4.5,service:3.2,track:2.8,cycleway:2.2,footway:1.7,path:1.5,pedestrian:3,steps:1.4}[t]||2.5);
