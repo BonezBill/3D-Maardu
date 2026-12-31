@@ -22,3 +22,8 @@ The following source files were supplied for this project:
 The heightmap notes describe EU-DEM 25 m elevations from 8.9 m to 57.2 m. This is suitable for broad relief, not fine curb/sidewalk detail. The supplied notes recommend official Maa- ja Ruumiamet 1 m DTM and LOD2 building data for later refinement.
 
 Google Street View links in the source pack are visual references only. Do not embed Street View images or textures in the game.
+
+
+## Browser data loading
+
+The current Stage 1 browser build queries OpenStreetMap Overpass for the same bounding box as the supplied extract. This avoids shipping a large generated copy of the OSM XML in the first web build, but means the rendered data follows the current OSM database rather than freezing the user's uploaded snapshot. The Overpass query is limited to building/building-part ways, highways, water polygons and named amenity/shop/leisure/tourism nodes. The current build does not yet include relation-based multipolygon buildings or complete relation-derived landuse.
