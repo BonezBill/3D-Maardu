@@ -1,40 +1,51 @@
 # 3D Maardu
 
-Browser-based 3D exploration project for Maardu, Estonia.
+A browser-based 3D exploration project for Maardu, Estonia. The first target device is iPhone SE (3rd generation).
 
-## Current milestone
+## Current build
 
-**Stage 1 — blocking (foundation):** establish the browser app, coordinate system, scene, camera, mobile controls, and a first set of landmark placeholders. This is an early scaffold, not yet a complete or geographically accurate city.
+**Stage 1 — real-city blockout viewer.** The app requests OpenStreetMap ways for the supplied Maardu extract's bounding box and constructs:
+- mapped building footprints, extruded into approximate-height 3D blocks;
+- road, residential street, service road, footway and path geometry;
+- mapped water polygons and small markers for named amenities/shops;
+- a mobile-friendly orbit camera (drag to rotate, pinch to zoom).
 
-The project is being built in the requested eight stages:
-1. Blocking
+Building heights are taken from OSM tags when available; otherwise they are estimates by building type. This is a geographic blockout, not yet a photorealistic city. It does not claim that every facade, entrance, roof, interior or POI is exact.
+
+The source OSM extract was inspected: 22,056 nodes, 3,801 ways, 2,065 building/building-part ways and 1,219 highway ways. The browser build currently fetches current OSM data for the same bounds from Overpass, rather than bundling the uploaded snapshot. A working internet connection is required. If both Overpass endpoints are unavailable, the map will show an error instead of silently substituting invented geometry.
+
+## Run locally
+
+Serve the repository over HTTP (ES modules do not reliably run from file://):
+
+```bash
+python3 -m http.server 8080
+```
+
+Open http://localhost:8080. Three.js is loaded from jsDelivr and map geometry is fetched from OpenStreetMap Overpass.
+
+## Visual stages
+
+1. Blockout — current
 2. Instancing
-3. Reference-based vehicles
-4. PBR materials and lighting
+3. Vehicles based on references
+4. PBR textures, materials and lighting
 5. Puddles
 6. Bloom and volumetrics
 7. Rain
 8. Color grading
 
-## Source material
+## Source data and attribution
 
-- `maardu-center.osm`: OpenStreetMap extract supplied for the project. Attribution: © OpenStreetMap contributors, ODbL.
-- `maardu-reference-pack.zip`: photographs and their licence metadata. Follow each source licence and attribution in `commons.json`.
-- `maardu-pack2-terrain-facades.zip`: EU-DEM 25 m terrain reference and facade notes.
+See [data/sources.md](data/sources.md). Google Street View imagery is visual reference only and must not be embedded. Attribute Wikimedia Commons photographs according to their accompanying commons.json metadata. OSM data is © OpenStreetMap contributors, ODbL. Terrain notes in the supplied pack describe EU-DEM 25 m data; finer official Maa- ja Ruumiamet elevation/building data is still needed for accurate terrain and LOD2 structures.
 
-Google Street View links in the reference pack are visual references only. Do not copy or embed Street View imagery.
+## Not implemented yet
 
-## Run locally
+Player movement, vehicles, NPCs, interiors, multiplayer, hiding mechanics, persistent player profiles and public deployment are not implemented. Do not treat this build as the finished game.
 
-```bash
-npm install
-npm run dev
-```
+## Project principles
 
-## Next work
-
-Import the supplied OSM extract into optimized geometry, add the terrain heightmap, and replace landmark placeholders with measured building footprints and facade references. Then profile the scene on an iPhone SE-class device before increasing visual complexity.
-
-## Accuracy notes
-
-The OSM extract and 25 m terrain grid are useful foundations but do not by themselves guarantee exact facade geometry, interior layouts, or curb-level elevation. Those require additional authoritative data and reference checks.
+- Use real Maardu geometry and verified references wherever available.
+- Never label placeholder geometry or inferred heights as exact.
+- Prioritize mobile performance and WebGL stability.
+- Do not claim multiplayer, public hosting, or device testing until implemented and tested.
