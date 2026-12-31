@@ -4,11 +4,11 @@ A browser-based 3D exploration project for Maardu, Estonia. The first target dev
 
 ## Current build
 
-**Stage 1 — real-city blockout viewer.** The app requests OpenStreetMap ways for the supplied Maardu extract's bounding box and constructs:
+**Stage 1 — real-city blockout with a first on-foot controller.** The app requests OpenStreetMap ways for the supplied Maardu extract's bounding box and constructs:
 - mapped building footprints, extruded into approximate-height 3D blocks;
 - road, residential street, service road, footway and path geometry;
 - mapped water polygons and small markers for named amenities/shops;
-- a mobile-friendly orbit camera (drag to rotate, pinch to zoom).
+- a mobile-friendly third-person camera (drag to orbit, pinch to zoom);\n- a simple procedural player avatar with keyboard and on-screen mobile movement controls, jumping and approximate building-footprint collision.
 
 Building heights are taken from OSM tags when available; otherwise they are estimates by building type. This is a geographic blockout, not yet a photorealistic city. It does not claim that every facade, entrance, roof, interior or POI is exact.
 
@@ -41,7 +41,7 @@ See [data/sources.md](data/sources.md). Google Street View imagery is visual ref
 
 ## Not implemented yet
 
-Player movement, vehicles, NPCs, interiors, multiplayer, hiding mechanics, persistent player profiles and public deployment are not implemented. Do not treat this build as the finished game.
+The current player avatar is a temporary procedural placeholder, not a finished character model. Its movement and jump have been added but are not yet user-tested. Detailed facade windows/materials, non-flat roof forms, terrain mesh, vehicles, NPCs, interiors, multiplayer, hiding mechanics, persistent player profiles and public deployment are not implemented. Do not treat this build as the finished game.
 
 ## Project principles
 
